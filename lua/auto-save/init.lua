@@ -8,7 +8,8 @@ local api = vim.api
 local fn = vim.fn
 local cmd = vim.cmd
 
-local logger
+-- initialized with the default options so that `on`/`toggle` work even if `setup` has not been called yet
+local logger = require("auto-save.utils.logging").new(cnf:get_options())
 local autosave_running = nil
 
 autocmds.create_augroup({ clear = true })
