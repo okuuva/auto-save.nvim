@@ -113,7 +113,13 @@ local function defer_save(buf)
   save_func(buf)
 end
 
+local function require_setup()
+  assert(logger, 'auto-save.nvim: call require("auto-save").setup() first')
+end
+
 function M.on()
+  require_setup()
+
   local augroup = autocmds.create_augroup({ clear = true })
 
   local events = cnf.opts.trigger_events
@@ -151,6 +157,8 @@ function M.on()
 end
 
 function M.off()
+  require_setup()
+
   autocmds.create_augroup({ clear = true })
 
   autosave_running = false
@@ -159,6 +167,8 @@ function M.off()
 end
 
 function M.toggle()
+  require_setup()
+
   if autosave_running then
     M.off()
   else
@@ -167,6 +177,8 @@ function M.toggle()
 end
 
 function M.enabled()
+  require_setup()
+
   return autosave_running
 end
 
